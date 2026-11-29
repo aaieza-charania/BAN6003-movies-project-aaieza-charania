@@ -1,33 +1,33 @@
 column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
-movieId,int64,Unique ID for each movie,movies_metadata.csv,,
-tmdbId,int64,Movie ID from TMDB,movies_metadata.csv,,
-imdb_id,str,Movie ID from IMDb,movies_metadata.csv,,
-title,str,Movie title,movies_metadata.csv,,
-original_title,str,Original movie title,movies_metadata.csv,,
-original_language,str,Original language of the movie,movies_metadata.csv,,
-release_date,str,Movie release date,movies_metadata.csv,,
-runtime,float64,Movie length in minutes,movies_metadata.csv,,
-budget,int64,Movie production budget,movies_metadata.csv,,Zero values may represent missing information
-revenue,float64,Movie revenue,movies_metadata.csv,,Zero values may represent missing information
-popularity,float64,TMDB popularity score,movies_metadata.csv,,
-vote_average,float64,Average TMDB vote,movies_metadata.csv,,
-vote_count,float64,Number of TMDB votes,movies_metadata.csv,,
-genres,str,Original genre information,movies_metadata.csv,,
-production_companies,str,Movie production companies,movies_metadata.csv,,
-production_countries,str,Countries involved in production,movies_metadata.csv,,
-adult,bool,Whether the movie is marked as adult content,movies_metadata.csv,,
-status,str,Movie release status,movies_metadata.csv,,
-genres_list,str,Movie genres in a simplified format,movies_metadata.csv,,
-primary_genre,str,First listed movie genre,movies_metadata.csv,,
-release_year,int64,Year the movie was released,movies_metadata.csv,,
-user_rating_mean,float64,Average MovieLens user rating,ratings.csv,Aggregated ratings by movieId,
-user_rating_count,float64,Number of MovieLens ratings,ratings.csv,Aggregated ratings by movieId,
-user_rating_std,float64,Variation in user ratings,ratings.csv,Aggregated ratings by movieId,
-first_rating_date,datetime64[us],Date of the earliest user rating,ratings.csv,Aggregated ratings by movieId,
-last_rating_date,datetime64[us],Date of the latest user rating,ratings.csv,Aggregated ratings by movieId,
-director,str,Movie director,credits_curated.csv,,
-top_cast,str,Main cast members,credits_curated.csv,,
-keywords_list,str,Keywords associated with the movie,keywords_curated.csv,,
-has_revenue,Int64,Whether reported revenue is greater than zero,Derived from joined data,"1 if revenue > 0, otherwise 0",
-rating_target_eligible,bool,Whether the movie has at least 20 ratings,Derived from joined data,True if rating count >= 20,
+movieId,int64,Unique ID for each movie,movies_metadata.csv,Retained from source table,No additional concerns identified
+tmdbId,int64,Movie ID from TMDB,movies_metadata.csv,Retained from source table,No additional concerns identified
+imdb_id,str,Movie ID from IMDb,movies_metadata.csv,Retained from source table,No additional concerns identified
+title,str,Movie title,movies_metadata.csv,Retained from source table,No additional concerns identified
+original_title,str,Original movie title,movies_metadata.csv,Retained from source table,No additional concerns identified
+original_language,str,Original language of the movie,movies_metadata.csv,Retained from source table,No additional concerns identified
+release_date,datetime64[us],Movie release date,movies_metadata.csv,Converted to datetime,No additional concerns identified
+runtime,float64,Movie length in minutes,movies_metadata.csv,Zero values replaced with missing values,Zero runtime is treated as missing
+budget,float64,Movie production budget,movies_metadata.csv,Zero values replaced with missing values,Zero values treated as missing because actual amounts are unknown
+revenue,float64,Movie revenue,movies_metadata.csv,Zero values replaced with missing values,Zero values treated as missing because actual amounts are unknown
+popularity,float64,TMDB popularity score,movies_metadata.csv,Retained from source table,No additional concerns identified
+vote_average,float64,Average TMDB vote,movies_metadata.csv,Retained from source table,No additional concerns identified
+vote_count,float64,Number of TMDB votes,movies_metadata.csv,Retained from source table,No additional concerns identified
+genres,str,Original genre information,movies_metadata.csv,Retained from source table,No additional concerns identified
+production_companies,str,Movie production companies,movies_metadata.csv,Retained from source table,No additional concerns identified
+production_countries,str,Countries involved in production,movies_metadata.csv,Retained from source table,No additional concerns identified
+adult,bool,Whether the movie is marked as adult content,movies_metadata.csv,Retained from source table,No additional concerns identified
+status,str,Movie release status,movies_metadata.csv,Retained from source table,No additional concerns identified
+genres_list,str,Movie genres in a simplified format,movies_metadata.csv,Retained from source table,No additional concerns identified
+primary_genre,str,First listed movie genre,movies_metadata.csv,Retained from source table,No additional concerns identified
+release_year,int64,Year the movie was released,movies_metadata.csv,Retained from source table,No additional concerns identified
+user_rating_mean,float64,Average MovieLens user rating,ratings.csv,Aggregated ratings by movieId,No additional concerns identified
+user_rating_count,float64,Number of MovieLens ratings,ratings.csv,Aggregated ratings by movieId,No additional concerns identified
+user_rating_std,float64,Variation in user ratings,ratings.csv,Aggregated ratings by movieId,No additional concerns identified
+first_rating_date,datetime64[us],Date of the earliest user rating,ratings.csv,Aggregated ratings by movieId,No additional concerns identified
+last_rating_date,datetime64[us],Date of the latest user rating,ratings.csv,Aggregated ratings by movieId,No additional concerns identified
+director,str,Movie director,credits_curated.csv,Retained from source table,No additional concerns identified
+top_cast,str,Main cast members,credits_curated.csv,Retained from source table,No additional concerns identified
+keywords_list,str,Keywords associated with the movie,keywords_curated.csv,Retained from source table,No additional concerns identified
+has_revenue,Int64,Whether reported revenue is greater than zero,Derived from joined data,"1 if revenue > 0, otherwise 0",No additional concerns identified
+rating_target_eligible,bool,Whether the movie has at least 20 ratings,Derived from joined data,True if rating count >= 20,No additional concerns identified
 high_user_rating,Int64,Whether an eligible movie has an average rating of at least 3.75,Derived from joined data,"1 if eligible and mean rating >= 3.75, 0 if eligible and below 3.75; otherwise missing",Missing for movies with fewer than 20 ratings
